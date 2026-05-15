@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گزارش ارزش‌گذاری مدرن‌گلد</title>
+  <style>
+    :root{
+      --bg:#f7f3eb;
+      --paper:#ffffff;
+      --ink:#1c1b19;
+      --muted:#716656;
+      --gold:#b88a2e;
+      --gold-2:#d8b15a;
+      --line:#eadfcd;
+      --soft:#fbf7ef;
+      --dark:#121212;
+      --danger:#8b2f2f;
+      --success:#2f6f55;
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family: Tahoma, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.9;
+    }
+    a{color:inherit;text-decoration:none;}
+    .layout{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap:24px;
+      max-width:1400px;
+      margin:0 auto;
+      padding:24px;
+    }
+    .sidebar{
+      position:sticky;
+      top:20px;
+      align-self:start;
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:20px;
+      box-shadow:0 10px 26px rgba(0,0,0,.06);
+    }
+    .brandmark{
+      border-radius:20px;
+      padding:18px;
+      background:linear-gradient(135deg,#111 0%,#2d2418 60%,#b88a2e 100%);
+      color:#fff;
+      margin-bottom:16px;
+    }
+    .brandmark .small{font-size:12px;opacity:.78;}
+    .brandmark .title{font-size:20px;font-weight:800;margin-top:8px;}
+    .nav a{
+      display:block;
+      padding:10px 12px;
+      border-radius:12px;
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:4px;
+    }
+    .nav a:hover{background:var(--soft); color:var(--ink);}
+    .main{min-width:0;}
+    .hero{
+      background:linear-gradient(135deg,#0e0e0e 0%,#2d2418 55%,#b88a2e 100%);
+      color:#fff;
+      border-radius:30px;
+      padding:54px 44px;
+      box-shadow:0 20px 46px rgba(0,0,0,.18);
+      margin-bottom:24px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-120px auto auto -120px;
+      width:300px;
+      height:300px;
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+    }
+    .hero h1{margin:0 0 12px;font-size:34px;line-height:1.45;font-weight:900;}
+    .hero p{margin:0;color:rgba(255,255,255,.86);font-size:17px;max-width:900px;}
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:24px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      font-size:13px;
+    }
+    .section{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      margin-bottom:20px;
+      box-shadow:0 8px 22px rgba(0,0,0,.045);
+    }
+    .section h2{
+      margin:0 0 18px;
+      font-size:23px;
+      line-height:1.5;
+      padding-right:14px;
+      border-right:5px solid var(--gold);
+    }
+    .section h3{
+      margin:22px 0 10px;
+      font-size:18px;
+      color:#2a2117;
+    }
+    .lead{font-size:16px;color:#3a352d;margin-top:0;}
+    .grid{display:grid;gap:14px;}
+    .grid-2{grid-template-columns:repeat(2,1fr);}
+    .grid-3{grid-template-columns:repeat(3,1fr);}
+    .grid-4{grid-template-columns:repeat(4,1fr);}
+    .card{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      min-height:104px;
+    }
+    .card .label{font-size:13px;color:var(--muted);margin-bottom:8px;}
+    .card .value{font-size:23px;font-weight:900;color:#191919;}
+    .card .note{font-size:12px;color:var(--muted);margin-top:6px;}
+    .highlight{
+      background:#fff3d6;
+      border:1px solid #e4c26e;
+      color:#2f281b;
+      padding:18px;
+      border-radius:18px;
+      font-weight:700;
+      margin-top:14px;
+    }
+    .decision-box{
+      background:var(--dark);
+      color:#fff;
+      border-radius:22px;
+      padding:22px;
+      margin-top:14px;
+    }
+    .decision-box h3{color:var(--gold-2);margin-top:0;}
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      margin-top:14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      background:#fff;
+    }
+    th,td{
+      padding:12px 14px;
+      text-align:right;
+      vertical-align:top;
+      border-bottom:1px solid #eee7da;
+      font-size:14px;
+    }
+    th{background:#181818;color:#fff;font-weight:800;}
+    tr:last-child td{border-bottom:none;}
+    tr:nth-child(even) td{background:#fcfaf6;}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .tag{
+      background:#1d1d1d;
+      color:#fff;
+      border:1px solid #2f2f2f;
+      border-radius:999px;
+      padding:6px 11px;
+      font-size:12px;
+    }
+    .tag.gold{background:var(--gold);border-color:var(--gold);}
+    ul{padding-right:22px;margin:12px 0;}
+    li{margin-bottom:7px;}
+    .flow{
+      display:grid;
+      grid-template-columns: repeat(5,1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .step{
+      background:#f6efe0;
+      border:1px solid #e8d7b7;
+      border-radius:16px;
+      padding:16px 12px;
+      text-align:center;
+      font-weight:800;
+      color:#33291c;
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .risk-list li::marker{color:var(--danger);}
+    .ok-list li::marker{color:var(--success);}
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      padding:28px 10px 40px;
+      font-size:13px;
+    }
+    .print-note{
+      margin-top:14px;
+      font-size:12px;
+      color:rgba(255,255,255,.72);
+    }
+    @media (max-width: 1050px){
+      .layout{grid-template-columns:1fr;padding:14px;}
+      .sidebar{position:relative;top:auto;}
+      .grid-4,.grid-3,.grid-2,.flow{grid-template-columns:1fr;}
+      .hero{padding:34px 24px;}
+      .hero h1{font-size:27px;}
+      table{display:block;overflow-x:auto;white-space:nowrap;}
+      th,td{white-space:normal;min-width:150px;}
+    }
+    @media print{
+      body{background:#fff;}
+      .layout{display:block;max-width:none;padding:0;}
+      .sidebar{display:none;}
+      .section,.hero{box-shadow:none;break-inside:avoid;}
+      .section{border-color:#ddd;}
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brandmark">
+        <div class="small">ModernGold Valuation</div>
+        <div class="title">گزارش مدیریتی</div>
+      </div>
+      <nav class="nav">
+        <a href="#summary">خلاصه مدیریتی</a>
+        <a href="#deal">موضوع معامله</a>
+        <a href="#assets">دارایی‌های منتقل‌شونده</a>
+        <a href="#data">داده‌های فروش</a>
+        <a href="#valuation">منطق ارزش‌گذاری</a>
+        <a href="#kourosh">ارزش برای کوروش</a>
+        <a href="#business-plan">بیزینس‌پلن بعد از انتقال</a>
+        <a href="#risks">ابهامات و ریسک‌ها</a>
+        <a href="#decisions">تصمیم‌های موردنیاز</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <h1>گزارش اولیه ارزش‌گذاری مدرن‌گلد</h1>
+        <p>بررسی انتقال دائمی برند، سایت، شبکه‌های اجتماعی، دیتابیس مشتریان و زیرساخت فروش آنلاین به مجموعه کوروش، همراه با ادامه نقش اجرایی آقای کاظمی و عماد.</p>
+        <div class="meta">
+          <span class="pill">موضوع: ارزش‌گذاری و بیزینس‌پلن</span>
+          <span class="pill">مبنای تحلیل: طلا + ارزش عملیاتی</span>
+          <span class="pill">تمرکز آینده: B2B و هدایای سازمانی</span>
+        </div>
+        <div class="print-note">این صفحه برای نمایش آنلاین و چاپ PDF طراحی شده است.</div>
+      </section>
+
+      <section class="section" id="summary">
+        <h2>۱. خلاصه مدیریتی</h2>
+        <p class="lead">موضوع فعلی، فروش ساده یک سایت نیست؛ بلکه انتقال دائمی برند مدرن‌گلد و زیرساخت فروش آنلاین به مجموعه کوروش است. مزیت اصلی این انتقال، ورود سریع کوروش به مسیر فروش آنلاین و توسعه فروش B2B طلا، سکه و هدایای سازمانی است.</p>
+        <div class="highlight">نکته محوری: ارزش‌گذاری باید بین ارزش موجودی طلا، ارزش عملیاتی سایت، ارزش برند و مشتریان، و ارزش استراتژیک برای کوروش تفکیک قائل شود.</div>
+      </section>
+
+      <section class="section" id="deal">
+        <h2>۲. موضوع معامله و ساختار پیشنهادی</h2>
+        <table>
+          <tr><th>محور</th><th>وضعیت فعلی</th></tr>
+          <tr><td>خریدار</td><td>مجموعه کوروش</td></tr>
+          <tr><td>موضوع اصلی</td><td>انتقال دائمی برند، سایت، دامنه، شبکه‌های اجتماعی، دیتابیس مشتریان و زیرساخت فروش آنلاین</td></tr>
+          <tr><td>مالکیت برند</td><td>کوروش مالک برند می‌شود؛ مدیریت و سرپرستی برند با آقای کاظمی ادامه می‌یابد</td></tr>
+          <tr><td>نقش آقای کاظمی</td><td>مدیریت فروش، دریافت سفارش، ارتباط با مشتری، هدایت سفارش‌ها و ارجاع به کارگاه کوروش</td></tr>
+          <tr><td>نقش عماد</td><td>دستیار اجرایی آقای کاظمی در سایت، شبکه‌های اجتماعی، سفارش‌گیری و هماهنگی تولید</td></tr>
+          <tr><td>محل تولید</td><td>کارگاه کوروش</td></tr>
+          <tr><td>تمرکز آینده</td><td>فروش B2B، ضرب سکه، پلاک شمش، هدایای سازمانی و سفارش‌های آنلاین شرکتی</td></tr>
+        </table>
+      </section>
+
+      <section class="section" id="assets">
+        <h2>۳. دارایی‌ها و اجزای قابل انتقال</h2>
+        <div class="tags">
+          <span class="tag gold">برند مدرن‌گلد</span>
+          <span class="tag gold">دامنه سایت</span>
+          <span class="tag gold">پنل مدیریت سایت</span>
+          <span class="tag">محتوای سایت</span>
+          <span class="tag">محصولات ثبت‌شده</span>
+          <span class="tag">شبکه‌های اجتماعی</span>
+          <span class="tag">شماره‌های تماس</span>
+          <span class="tag">دیتابیس مشتریان</span>
+          <span class="tag">سوابق سفارش‌ها</span>
+          <span class="tag">فایل‌ها، تصاویر، ویدئوها و مدل‌ها</span>
+          <span class="tag">سفارش‌های باز و در جریان</span>
+          <span class="tag gold">موجودی طلای قابل انتقال</span>
+          <span class="tag">حق استفاده از نام مدرن‌گلد در آینده</span>
+        </div>
+        <div class="highlight">موجودی طلا باید جداگانه و در روز معامله قیمت‌گذاری شود و داخل ارزش برند یا سایت مخلوط نشود.</div>
+      </section>
+
+      <section class="section" id="data">
+        <h2>۴. داده‌های کلیدی فروش و مشتریان</h2>
+        <div class="grid grid-4">
+          <div class="card"><div class="label">فروش تک از پیام‌رسان‌ها</div><div class="value">۲,۷۶۴ گرم</div></div>
+          <div class="card"><div class="label">فروش از سایت</div><div class="value">۱,۳۱۱ گرم</div></div>
+          <div class="card"><div class="label">مشتریان ثبت‌شده</div><div class="value">۴۰۰ نفر</div></div>
+          <div class="card"><div class="label">مشتریان تکراری</div><div class="value">۲۰ نفر</div></div>
+        </div>
+
+        <table>
+          <tr><th>شاخص</th><th>تک از پیام‌رسان‌ها</th><th>سایت</th></tr>
+          <tr><td>میزان فروش</td><td>۲,۷۶۴ گرم</td><td>۱,۳۱۱ گرم</td></tr>
+          <tr><td>سود واقعی</td><td>۱۳۷,۵۰۰,۰۰۰ تومان</td><td>۱۴۹,۱۰۰,۰۰۰ تومان</td></tr>
+          <tr><td>تعداد سفارش</td><td>۶۲۵</td><td>۳۰۶</td></tr>
+          <tr><td>سفارش لغو/اصلاحی</td><td>۳۰</td><td>۵</td></tr>
+          <tr><td>محصولات پرفروش</td><td>پلاک اسم و گردنی</td><td>انگشتر زنانه و حلقه نامزدی</td></tr>
+          <tr><td>محصولات کم‌بازده/زیان‌ده</td><td>بند و انگشترهای سبک زیر ۳ گرم</td><td>بند و انگشترهای سبک زیر ۳ گرم</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>۵. موجودی و هزینه‌های اعلام‌شده</h2>
+        <div class="grid grid-3">
+          <div class="card"><div class="label">موجودی طلای فعلی</div><div class="value">۲۰۰ گرم</div></div>
+          <div class="card"><div class="label">طلای قرضی/امانی/رسوب</div><div class="value">۵۰۰ تا ۷۰۰ گرم</div></div>
+          <div class="card"><div class="label">هزینه کلی انجام‌شده</div><div class="value">حدود ۴۷۵ گرم طلا</div><div class="note">نیازمند تفکیک و راستی‌آزمایی</div></div>
+        </div>
+        <table>
+          <tr><th>هزینه</th><th>مقدار اعلام‌شده</th></tr>
+          <tr><td>هزینه ماهانه/سالانه سایت</td><td>۱,۵۷۰,۰۰۰ تومان</td></tr>
+          <tr><td>تولید محتوا، عکاسی یا بارگذاری محصول</td><td>۴۲,۰۰۰,۰۰۰ تومان</td></tr>
+          <tr><td>هزینه نیروی انسانی آینده</td><td>حدود ۱۵۰ تا ۲۰۰ میلیون تومان</td></tr>
+        </table>
+      </section>
+
+      <section class="section" id="valuation">
+        <h2>۶. منطق ارزش‌گذاری</h2>
+        <table>
+          <tr><th>لایه ارزش</th><th>مبنای محاسبه</th></tr>
+          <tr><td>ارزش موجودی طلا</td><td>قیمت‌گذاری جداگانه در روز معامله بر اساس وزن، عیار، مالکیت و قابلیت انتقال</td></tr>
+          <tr><td>ارزش عملیاتی سایت</td><td>فروش، سود واقعی، تعداد سفارش، نرخ لغو/اصلاح، کیفیت مشتری و قابلیت ادامه‌پذیری</td></tr>
+          <tr><td>ارزش برند و مشتریان</td><td>اعتبار برند، دیتابیس مشتریان، سابقه سفارش، شبکه‌های اجتماعی و قابلیت فعال‌سازی مشتریان</td></tr>
+          <tr><td>ارزش استراتژیک برای کوروش</td><td>ورود سریع به فروش آنلاین، توسعه B2B، استفاده از ظرفیت کارگاه و کاهش زمان ساخت کانال از صفر</td></tr>
+        </table>
+        <div class="decision-box">
+          <h3>فرمول پیشنهادی ارزش معامله</h3>
+          <p>ارزش معامله = ارزش موجودی طلای قابل انتقال + ارزش عملیاتی سایت + ارزش برند و مشتریان + ارزش استراتژیک برای کوروش</p>
+        </div>
+      </section>
+
+      <section class="section" id="kourosh">
+        <h2>۷. ارزش استراتژیک برای کوروش</h2>
+        <ul class="ok-list">
+          <li>دسترسی فوری به برند آماده و سابقه فروش واقعی</li>
+          <li>دسترسی به دیتابیس مشتریان و سوابق سفارش‌ها</li>
+          <li>استفاده از ظرفیت تولید کارگاه کوروش برای سفارش‌های آنلاین</li>
+          <li>تبدیل سایت از فروشگاه تک‌فروشی به کانال فروش B2B و سازمانی</li>
+          <li>کاهش زمان و هزینه ساخت برند، سایت، محتوا و کانال فروش از صفر</li>
+          <li>امکان توسعه محصولات سازمانی مانند سکه اختصاصی، پلاک شمش و هدایای شرکتی</li>
+        </ul>
+      </section>
+
+      <section class="section" id="business-plan">
+        <h2>۸. بیزینس‌پلن بعد از انتقال</h2>
+        <div class="flow">
+          <div class="step">۱. انتقال و تثبیت برند</div>
+          <div class="step">۲. ارتقای سایت و سئو</div>
+          <div class="step">۳. تغییر تمرکز به B2B</div>
+          <div class="step">۴. توسعه فروش سازمانی</div>
+          <div class="step">۵. کنترل سودآوری</div>
+        </div>
+        <table>
+          <tr><th>فاز</th><th>تمرکز اجرایی</th></tr>
+          <tr><td>انتقال و تثبیت</td><td>حفظ هویت مدرن‌گلد، تعریف نقش کاظمی و عماد، تعیین مسیر سفارش تا تولید در کارگاه کوروش</td></tr>
+          <tr><td>ارتقای دیجیتال</td><td>سرمایه‌گذاری بیشتر روی سئو، ارتقای فنی سایت، اضافه کردن امکانات جدید مانند هوش مصنوعی</td></tr>
+          <tr><td>تمرکز B2B</td><td>طراحی صفحه و مسیر سفارش سازمانی برای ضرب سکه، پلاک شمش و هدایای شرکتی</td></tr>
+          <tr><td>فروش سازمانی</td><td>مذاکره با زرپی، شرکت‌های تبلیغاتی، برندهای سازمانی و تهیه کاتالوگ B2B</td></tr>
+          <tr><td>کنترل سودآوری</td><td>حذف یا بازقیمت‌گذاری محصولات کم‌بازده و گزارش‌گیری ماهانه از سود سایت و B2B</td></tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>۹. مزیت‌های تقویت‌کننده ارزش</h2>
+        <ul class="ok-list">
+          <li>همکاری مدرن‌گلد با مجموعه آهن آنلاین و مشاوره جناب آقای دکتر شجاع برای توسعه کسب‌وکار</li>
+          <li>همکاری با یکی از مدیران ارشد همراه اول برای سئو، ارتقای سایت و توسعه فنی</li>
+          <li>برنامه افزایش هزینه و تمرکز روی سئو برای رشد ورودی‌های سایت</li>
+          <li>برنامه اضافه کردن امکانات هوش مصنوعی و بهبود تجربه سفارش آنلاین</li>
+          <li>تغییر تمرکز از بازار تک‌فروشی پررقیب به بازار B2B با فضای رقابتی مناسب‌تر</li>
+        </ul>
+      </section>
+
+      <section class="section" id="risks">
+        <h2>۱۰. ریسک‌ها و ابهامات قابل تصمیم</h2>
+        <ul class="risk-list">
+          <li>مدل دقیق درآمد بعد از انتقال هنوز باید نهایی شود.</li>
+          <li>هزینه کلی ۴۷۵ گرم طلا باید تفکیک و مستند شود.</li>
+          <li>سود اعلام‌شده باید مشخص کند کدام هزینه‌ها را شامل شده است.</li>
+          <li>تعهد زمانی و نقش اجرایی آقای کاظمی باید مکتوب شود.</li>
+          <li>دامنه مسئولیت عماد و تعهد او برای ماندن باید روشن شود.</li>
+          <li>تکلیف طلای قرضی، امانی و رسوب‌کرده باید از موجودی قابل انتقال جدا شود.</li>
+          <li>محصولات سبک زیر ۳ گرم نیازمند بازقیمت‌گذاری یا محدودسازی هستند.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="decisions">
+        <h2>۱۱. تصمیم‌های موردنیاز</h2>
+        <div class="decision-box">
+          <h3>تصمیم‌های اصلی جلسه</h3>
+          <ul>
+            <li>تأیید تفکیک ارزش موجودی طلا از ارزش برند، سایت و مشتریان</li>
+            <li>تعیین مدل دقیق درآمد و سهم طرفین بعد از انتقال</li>
+            <li>تعیین تعهد زمانی آقای کاظمی و نقش اجرایی عماد</li>
+            <li>تأیید تمرکز آینده بر فروش B2B به‌جای تک‌فروشی عمومی</li>
+            <li>تعیین تکلیف محصولات کم‌بازده و سفارش‌های زیر ۳ گرم</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="footer">تهیه‌شده برای بررسی ارزش‌گذاری و مدل همکاری مدرن‌گلد × کوروش</div>
+    </main>
+  </div>
+</body>
+</html>
